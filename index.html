@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Sea - مول تجاري فاخر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إعادة تعيين الأنماط العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* الهيدر المتحرك */
+        header {
+            background: linear-gradient(135deg, #0f4c81, #5d8aa8, #87ceeb);
+            padding: 15px 5%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: headerAnimation 8s infinite alternate;
+        }
+        
+        @keyframes headerAnimation {
+            0% { background: linear-gradient(135deg, #0f4c81, #5d8aa8, #87ceeb); }
+            25% { background: linear-gradient(135deg, #5d8aa8, #87ceeb, #0f4c81); }
+            50% { background: linear-gradient(135deg, #87ceeb, #0f4c81, #5d8aa8); }
+            75% { background: linear-gradient(135deg, #0f4c81, #87ceeb, #5d8aa8); }
+            100% { background: linear-gradient(135deg, #5d8aa8, #0f4c81, #87ceeb); }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: white;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: logoPulse 3s infinite;
+        }
+        
+        @keyframes logoPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-left: 10px;
+            animation: spin 10s linear infinite;
+        }
+        
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 12px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: #ffd700;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 70%;
+        }
+        
+        /* قسم البطل */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1.5s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: textGlow 3s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #5d8aa8, 0 0 20px #5d8aa8; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #0f4c81, 0 0 40px #0f4c81; }
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: #333;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #ffa500, #ffd700);
+        }
+        
+        /* قسم المتاجر */
+        .shops {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, #f0f8ff, #e6f7ff);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0f4c81;
+            margin-bottom: 60px;
+            position: relative;
+            animation: titleSlide 1s ease-out;
+        }
+        
+        @keyframes titleSlide {
+            from { left: -100px; opacity: 0; }
+            to { left: 0; opacity: 1; }
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #0f4c81, #5d8aa8, #87ceeb);
+            border-radius: 2px;
+        }
+        
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .shop-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .shop-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .shop-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .shop-card:hover .shop-img img {
+            transform: scale(1.1);
+        }
+        
+        .shop-info {
+            padding: 20px;
+        }
+        
+        .shop-info h3 {
+            color: #0f4c81;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .shop-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .shop-link {
+            display: inline-block;
+            color: #5d8aa8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .shop-link:hover {
+            color: #0f4c81;
+            transform: translateX(5px);
+        }
+        
+        /* قسم حول المول */
+        .about {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #0f4c81, #5d8aa8);
+            color: white;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            animation: fadeInRight 1s ease-out 0.3s;
+            animation-fill-mode: both;
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* قسم الصور */
+        .gallery {
+            padding: 100px 5%;
+            background: #f5f7fa;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 76, 129, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        /* قسم التواصل */
+        .contact {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #87ceeb, #5d8aa8);
+        }
+        
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+        }
+        
+        .contact-info {
+            flex: 1;
+            background: linear-gradient(135deg, #0f4c81, #5d8aa8);
+            color: white;
+            padding: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #ffd700;
+        }
+        
+        .contact-details {
+            margin: 30px 0;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-detail i {
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-left: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: #ffd700;
+            color: #0f4c81;
+            transform: translateY(-5px);
+        }
+        
+        .contact-form {
+            flex: 1;
+            padding: 50px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #5d8aa8;
+            box-shadow: 0 0 0 2px rgba(93, 138, 168, 0.2);
+            outline: none;
+        }
+        
+        .form-group label {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #999;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            right: 10px;
+            background: white;
+            padding: 0 5px;
+            font-size: 0.85rem;
+            color: #5d8aa8;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #0f4c81, #5d8aa8);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(15, 76, 129, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #5d8aa8, #0f4c81);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 76, 129, 0.4);
+        }
+        
+        /* الفوتر */
+        footer {
+            background: #0a2a4a;
+            color: white;
+            padding: 50px 5% 30px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #ffd700;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #ffd700;
+            padding-right: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* التجاوبية */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر المتحرك -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>City Sea</h1>
+                <i class="fas fa-anchor logo-icon"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن المول</a></li>
+                    <li><a href="#shops">المتاجر</a></li>
+                    <li><a href="#gallery">الصور</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>مرحبًا بكم في مول City Sea</h2>
+            <p>تجربة تسوق لا تُنسى وسط أجواء بحرية ساحرة</p>
+            <a href="#shops" class="cta-button">ابدأ الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم المتاجر -->
+    <section class="shops" id="shops">
+        <h2 class="section-title">متاجرنا المميزة</h2>
+        <div class="shops-grid">
+            <!-- المتجر 1 -->
+            <div class="shop-card animate-on-scroll">
+                <div class="shop-img">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="متجر أزياء">
+                </div>
+                <div class="shop-info">
+                    <h3>أزياء البحر</h3>
+                    <p>أحدث صيحات الموضة والأزياء لمختلف الأعمار والأذواق بأسعار تنافسية</p>
+                    <a href="#" class="shop-link">تصفح المتجر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <!-- المتجر 2 -->
+            <div class="shop-card animate-on-scroll">
+                <div class="shop-img">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="متجر إلكترونيات">
+                </div>
+                <div class="shop-info">
+                    <h3>إلكترونيات الموج</h3>
+                    <p>أحدث الأجهزة الإلكترونية والكهربائية المنزلية بضمانات معتمدة</p>
+                    <a href="#" class="shop-link">تصفح المتجر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <!-- المتجر 3 -->
+            <div class="shop-card animate-on-scroll">
+                <div class="shop-img">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="متجر مقهى">
+                </div>
+                <div class="shop-info">
+                    <h3>قهوة المرسى</h3>
+                    <p>أجود أنواع القهوة والحلويات في أجواء بحرية هادئة ومريحة</p>
+                    <a href="#" class="shop-link">تصفح المتجر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <!-- المتجر 4 -->
+            <div class="shop-card animate-on-scroll">
+                <div class="shop-img">
+                    <img src="https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="متجر ألعاب">
+                </div>
+                <div class="shop-info">
+                    <h3>ألعاب السفينة</h3>
+                    <p>أحدث الألعاب الإلكترونية والترفيهية لجميع الأعمار مع مسابقات دورية</p>
+                    <a href="#" class="shop-link">تصفح المتجر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <!-- المتجر 5 -->
+            <div class="shop-card animate-on-scroll">
+                <div class="shop-img">
+                    <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="متجر كتب">
+                </div>
+                <div class="shop-info">
+                    <h3>كتب الشاطئ</h3>
+                    <p>أحدث الإصدارات الأدبية والعلمية والترفيهية لجميع الأعمار</p>
+                    <a href="#" class="shop-link">تصفح المتجر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+            
+            <!-- المتجر 6 -->
+            <div class="shop-card animate-on-scroll">
+                <div class="shop-img">
+                    <img src="https://images.unsplash.com/photo-1612441804231-77a36b284856?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="متجر مجوهرات">
+                </div>
+                <div class="shop-info">
+                    <h3>مجوهرات اللؤلؤ</h3>
+                    <p>تصميمات فريدة من المجوهرات والذهب والماس بأعلى جودة</p>
+                    <a href="#" class="shop-link">تصفح المتجر <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حول المول -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>عن مول City Sea</h2>
+                <p>تأسس مول City Sea في عام 2010 كواحد من أكبر المراكز التجارية في المنطقة، حيث يجمع بين الفخامة والحداثة في تصميمه المستوحى من البحر وأمواجه.</p>
+                <p>بمساحة إجمالية تزيد عن 50,000 متر مربع، يضم المول أكثر من 300 متجر ومطعم ومركز ترفيهي، مما يجعله وجهة التسوق والترفيه الأولى للعائلات.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div>
+                            <h4>300+ متجر</h4>
+                            <p>أشهر الماركات العالمية والمحلية</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <h4>50+ مطعم</h4>
+                            <p>تشكيلة متنوعة من المأكولات العالمية</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-film"></i>
+                        <div>
+                            <h4>سينما فاخرة</h4>
+                            <p>أحدث الأفلام في صالات فاخرة</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-child"></i>
+                        <div>
+                            <h4>منطقة ألعاب</h4>
+                            <p>أكبر مدينة ألعاب للأطفال بالمنطقة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="عن المول">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الصور -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">معرض الصور</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="المول الداخلي">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1591892150210-0d9c5e061d3f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="المطاعم">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1577702312590-9b5a1a6b9a0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="منطقة الترفيه">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="تصميم المول">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="الأحداث">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1601924638867-3a6de6b7a500?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="الممرات">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>معلومات التواصل</h3>
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>شارع الكورنيش، منطقة الميناء، مدينة الساحل</p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <p>+966 12 345 6789</p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@citysea-mall.com</p>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <p>10:00 صباحاً - 12:00 منتصف الليل</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>أرسل لنا رسالة</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder=" " required>
+                        <label for="name">الاسم الكامل</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder=" " required>
+                        <label for="email">البريد الإلكتروني</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder=" ">
+                        <label for="phone">رقم الهاتف (اختياري)</label>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="5" placeholder=" " required></textarea>
+                        <label for="message">رسالتك</label>
+                    </div>
+                    <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>عن City Sea</h3>
+                <p>أكبر مول تجاري في المنطقة الساحلية، يجمع بين التصميم العصري والخدمات الفاخرة ليوفر تجربة تسوق وترفيه لا تُنسى.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن المول</a></li>
+                    <li><a href="#shops">المتاجر</a></li>
+                    <li><a href="#gallery">معرض الصور</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>الفئات</h3>
+                <ul>
+                    <li><a href="#">الأزياء والملابس</a></li>
+                    <li><a href="#">الإلكترونيات</a></li>
+                    <li><a href="#">المجوهرات والساعات</a></li>
+                    <li><a href="#">المطاعم والمقاهي</a></li>
+                    <li><a href="#">الترفيه والتسلية</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>اشترك في النشرة البريدية</h3>
+                <p>كن أول من يعرف عن العروض والتخفيضات الخاصة</p>
+                <form class="newsletter-form">
+                    <div class="form-group">
+                        <input type="email" placeholder="بريدك الإلكتروني" required>
+                    </div>
+                    <button type="submit" class="submit-btn">اشترك الآن</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>جميع الحقوق محفوظة © 2025 City Sea Mall</p>
+        </div>
+    </footer>
+
+    <script>
+        // كود JavaScript البسيط لتأثير الظهور عند التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.animate-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
